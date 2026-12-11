@@ -16,7 +16,7 @@
   }
 })();
 
-// Contact form -> Google Apps Script web app (emails the submission to brandon@firstryke.com)
+// Contact form -> Google Apps Script web app (emails the submission to the site owner)
 (function () {
   var form = document.getElementById('contact-form');
   if (!form) return;

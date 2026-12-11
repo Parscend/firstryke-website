@@ -4,14 +4,14 @@ Static HTML/CSS/JS copy of the WordPress site (captured live on 2026-12-11).
 
 ```
 index.html            homepage
-contact/index.html    contact page (form posts to a Google Apps Script web app owned by brandon@firstryke.com)
+contact/index.html    contact page (form posts to a Google Apps Script web app owned by the Firstryke Google Workspace account)
 style.css, script.js  shared styles and behavior
 assets/               logo files (firstryke-logo.jpg goes here — see TODO)
 ```
 
 ## TODO before go-live
 1. Add `assets/firstryke-logo.jpg` (the logo shown in the nav/footer and used as favicon).
-2. Form handler: Apps Script web app (script.google.com, account brandon@firstryke.com) emails submissions to brandon@firstryke.com. Edit the script there and use Deploy > Manage deployments to change it.
+2. Form handler: Apps Script web app (script.google.com, Firstryke Workspace account, project "Untitled project") emails submissions to the owner. Edit the script there and use Deploy > Manage deployments to change it.
 3. Create GitHub repo, upload these files, enable Pages (Settings > Pages), set custom domain `firstryke.com`.
 4. Do NOT change nameservers until the Pages site loads at its github.io address.
 
@@ -37,7 +37,7 @@ assets/               logo files (firstryke-logo.jpg goes here — see TODO)
 - MX: the five Google records above, exactly as listed
 - Recommended additions for email deliverability (none exist today):
   - TXT @  `v=spf1 include:_spf.google.com ~all`
-  - TXT _dmarc  `v=DMARC1; p=none; rua=mailto:sourcing@firstryke.com`
+  - TXT _dmarc  `v=DMARC1; p=none`
   - DKIM: generate in Google Admin > Apps > Google Workspace > Gmail > Authenticate email, then add the TXT it shows
 
 ## Cutover order
