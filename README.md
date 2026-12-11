@@ -4,14 +4,14 @@ Static HTML/CSS/JS copy of the WordPress site (captured live on 2026-12-11).
 
 ```
 index.html            homepage
-contact/index.html    contact page (form posts to Web3Forms)
+contact/index.html    contact page (form posts to a Google Apps Script web app owned by brandon@firstryke.com)
 style.css, script.js  shared styles and behavior
 assets/               logo files (firstryke-logo.jpg goes here — see TODO)
 ```
 
 ## TODO before go-live
 1. Add `assets/firstryke-logo.jpg` (the logo shown in the nav/footer and used as favicon).
-2. Create a free Web3Forms access key for sourcing@firstryke.com and paste it into `contact/index.html` (replace `REPLACE_WITH_WEB3FORMS_ACCESS_KEY`).
+2. Form handler: Apps Script web app (script.google.com, account brandon@firstryke.com) emails submissions to brandon@firstryke.com. Edit the script there and use Deploy > Manage deployments to change it.
 3. Create GitHub repo, upload these files, enable Pages (Settings > Pages), set custom domain `firstryke.com`.
 4. Do NOT change nameservers until the Pages site loads at its github.io address.
 

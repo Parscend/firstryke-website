@@ -16,10 +16,11 @@
   }
 })();
 
-// Contact form -> Web3Forms (emails submissions to the address tied to the access key)
+// Contact form -> Google Apps Script web app (emails the submission to brandon@firstryke.com)
 (function () {
   var form = document.getElementById('contact-form');
   if (!form) return;
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycby3wzfaHqeoDjP79bOWZkIknqVYHaSmg1OA-qeIKgYfufwHdSjpAevrafO9s92G9IYv/exec';
   var status = document.getElementById('form-status');
   var submit = form.querySelector('.btn-submit');
 
@@ -32,23 +33,16 @@
     submit.textContent = 'Sending...';
     status.className = 'form-status';
 
-    var data = new FormData(form);
-    var first = (data.get('first_name') || '').trim();
-    var last = (data.get('last_name') || '').trim();
-    data.set('name', (first + ' ' + last).trim());
-    data.set('subject', 'New website inquiry from ' + (data.get('name') || 'Firstryke site'));
-    data.set('from_name', 'Firstryke Website');
+    var params = new URLSearchParams();
+    new FormData(form).forEach(function (v, k) { params.append(k, v); });
 
-    fetch('https://api.web3forms.com/submit', { method: 'POST', body: data })
-      .then(function (r) { return r.json(); })
-      .then(function (json) {
-        if (json.success) {
-          form.reset();
-          status.textContent = 'Thanks — your message was sent. We will get back to you within one business day.';
-          status.className = 'form-status show';
-        } else {
-          throw new Error(json.message || 'Send failed');
-        }
+    // Apps Script web apps don't send CORS headers, so the reply is opaque (no-cors).
+    // A resolved fetch means the request reached Google; a network failure rejects.
+    fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', body: params })
+      .then(function () {
+        form.reset();
+        status.textContent = 'Thanks \u2014 your message was sent. We will get back to you within one business day.';
+        status.className = 'form-status show';
       })
       .catch(function () {
         status.textContent = 'Sorry, something went wrong. Please email sourcing@firstryke.com directly.';
