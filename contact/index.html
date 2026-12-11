@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | Firstryke</title>
+  <meta name="description" content="Tell Firstryke what you need sourced and we will connect you with the right manufacturer. We respond within one business day.">
+  <link rel="icon" href="/assets/firstryke-logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div id="fsr-contact" class="fsr">
+
+  <nav class="fsr-nav">
+    <a class="nav-logo" href="/">
+      <img src="/assets/firstryke-logo.jpg" alt="Firstryke">
+    </a>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/#capabilities">Capabilities</a></li>
+      <li><a href="/contact/" class="nav-active">Contact</a></li>
+    </ul>
+    <button class="nav-hamburger" id="fsr-hamburger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="nav-drawer" id="fsr-drawer">
+    <a href="/" class="drawer-link">Home</a>
+    <a href="/#capabilities" class="drawer-link">Capabilities</a>
+    <a href="/contact/" class="drawer-cta">Contact</a>
+  </div>
+
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <div class="page-eyebrow">Get In Touch</div>
+      <h1>Let’s Talk<br><span>Manufacturing.</span></h1>
+      <p>Tell us what you need and we’ll connect you with the right manufacturer. We respond within one business day.</p>
+    </div>
+  </div>
+
+  <div class="contact-body">
+
+    <div class="contact-info">
+
+      <div class="response-badge">
+        <div class="badge-icon">⚡</div>
+        <div class="badge-text">
+          <strong>Fast Response</strong>
+          <span>We respond within 1 business day</span>
+        </div>
+      </div>
+
+      <div class="info-block">
+        <div class="info-label">Contact Us</div>
+        <div class="info-value"><a href="mailto:sourcing@firstryke.com">sourcing@firstryke.com</a></div>
+        <div class="info-sub">Send RFQs, drawings, spec sheets, or general inquiries — we handle it all from one place</div>
+      </div>
+
+      <div class="info-block">
+        <div class="info-label">Service Area</div>
+        <div class="info-value">Midwest &amp; Beyond</div>
+        <div class="info-sub">Serving manufacturers and buyers nationwide with a focus on the Midwest industrial corridor</div>
+      </div>
+
+      <div class="capabilities-hint">
+        <p>We Source</p>
+        <div class="cap-tags">
+          <span class="cap-tag">Tool &amp; Die</span>
+          <span class="cap-tag">Stampings</span>
+          <span class="cap-tag">Machining</span>
+          <span class="cap-tag">Castings</span>
+          <span class="cap-tag">Fabrication</span>
+          <span class="cap-tag">Plastics</span>
+          <span class="cap-tag">Tubing</span>
+          <span class="cap-tag">Powdered Metal</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="contact-form-wrap">
+      <div class="form-heading">Send Us a Message</div>
+      <div class="form-subheading">Fill out the form below and we’ll get back to you within one business day. The more detail you provide, the faster we can help.</div>
+
+      <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+        <!-- Web3Forms access key: replace with the real key (tied to sourcing@firstryke.com) -->
+        <input type="hidden" name="access_key" value="REPLACE_WITH_WEB3FORMS_ACCESS_KEY">
+        <!-- Honeypot -->
+        <div class="hp-field" aria-hidden="true"><input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></div>
+
+        <div class="field">
+          <label for="company">Company Name</label>
+          <input type="text" id="company" name="company">
+        </div>
+
+        <div class="field">
+          <label for="need">What do you need sourced?</label>
+          <select id="need" name="need">
+            <option value="Tool &amp; Die">Tool &amp; Die</option>
+            <option value="Metal Fabrication">Metal Fabrication</option>
+            <option value="Metal Stampings">Metal Stampings</option>
+            <option value="CNC Machining">CNC Machining</option>
+            <option value="Castings">Castings</option>
+            <option value="Plastic Components">Plastic Components</option>
+            <option value="Tubing">Tubing</option>
+            <option value="Cold Forming / Powdered Metal">Cold Forming / Powdered Metal</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="qty">Estimated Annual Quantity</label>
+          <input type="text" id="qty" name="annual_quantity">
+        </div>
+
+        <div class="field">
+          <fieldset style="border:0">
+            <legend>Name *</legend>
+            <div class="field-row">
+              <div>
+                <input type="text" id="first_name" name="first_name" required>
+                <div class="sublabel">First</div>
+              </div>
+              <div>
+                <input type="text" id="last_name" name="last_name" required>
+                <div class="sublabel">Last</div>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="field">
+          <label for="email">Email *</label>
+          <input type="email" id="email" name="email" required spellcheck="false">
+        </div>
+
+        <div class="field">
+          <label for="message">Comment or Message</label>
+          <textarea id="message" name="message"></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit">Submit</button>
+        <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-logo"><img src="/assets/firstryke-logo.jpg" alt="Firstryke"></div>
+        <p class="footer-tagline">Manufacturing Sales Specialists. One contact for precision-sourced components across every major manufacturing discipline.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Capabilities</h4>
+        <ul>
+          <li><a href="/#capabilities">Tool &amp; Die</a></li>
+          <li><a href="/#capabilities">Metal Stampings</a></li>
+          <li><a href="/#capabilities">CNC Machining</a></li>
+          <li><a href="/#capabilities">Castings</a></li>
+          <li><a href="/#capabilities">Metal Fabrication</a></li>
+          <li><a href="/#capabilities">Plastics</a></li>
+          <li><a href="/#capabilities">Tubing</a></li>
+          <li><a href="/#capabilities">Powdered Metal</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/#about">About Firstryke</a></li>
+          <li><a href="/#process">How It Works</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:sourcing@firstryke.com">sourcing@firstryke.com</a></li>
+          <li><a href="/contact/">Request a Quote</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Firstryke. All rights reserved.</p>
+      <p>Manufacturing Sales Specialists</p>
+    </div>
+  </footer>
+
+</div>
+<script src="/script.js"></script>
+</body>
+</html>
