@@ -4,7 +4,7 @@
 
 ## Pages
 - [Home](https://firstryke.com/): Overview of the process (drawing to dock), manufacturing disciplines and how to submit an RFQ.
-- [Contact](https://firstryke.com/contact/): Submit an RFQ as a buyer, or inquire about representation as a manufacturer.
+- [Contact](https://firstryke.com/contact/): Submit an RFQ.
 
 ## Manufacturing disciplines
 Tool and die; metal stampings; CNC machining; castings (die, sand, investment); metal fabrication; plastic components (injection molded, thermoformed, extruded); tubing; powdered metal and cold forming.
@@ -13,4 +13,4 @@ Tool and die; metal stampings; CNC machining; castings (die, sand, investment); 
 Appliance, automotive, furniture, technology and data center, industrial equipment, and others.
 
 ## Contact
-sourcing@firstryke.com. We respond to every submission within one business day. Prints, 3D models and CAD files (STEP, IGES, PDF) can be sent by email after submitting a request.
+sourcing@firstryke.com. We confirm every request within one business day. Service area: North America. Prints, 3D models and CAD files (STEP, IGES, PDF) can be sent by email after submitting a request.

@@ -5,12 +5,6 @@ const ENDPOINT = 'https://script.google.com/macros/s/AKfycby3wzfaHqeoDjP79bOWZkI
 <form id="rfq-form" class="rfq-form" action={ENDPOINT} method="POST" data-endpoint={ENDPOINT}>
   <div class="hp-field" aria-hidden="true"><input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" /></div>
 
-  <fieldset class="role-pick">
-    <legend>I am a</legend>
-    <label class="role-opt"><input type="radio" name="role" value="Buyer RFQ" checked /><span>Buyer with an RFQ</span></label>
-    <label class="role-opt"><input type="radio" name="role" value="Manufacturer inquiry (representation)" /><span>Manufacturer seeking representation</span></label>
-  </fieldset>
-
   <div class="field">
     <label for="company">Company name</label>
     <input type="text" id="company" name="company" autocomplete="organization" />
@@ -60,23 +54,6 @@ const ENDPOINT = 'https://script.google.com/macros/s/AKfycby3wzfaHqeoDjP79bOWZkI
     const endpoint = form.dataset.endpoint as string;
     const status = document.getElementById('form-status') as HTMLElement;
     const submit = document.getElementById('rfq-submit') as HTMLButtonElement;
-    const needLabel = document.getElementById('need-label') as HTMLElement;
-    const qtyField = document.getElementById('qty-field') as HTMLElement;
-    const roles = form.querySelectorAll<HTMLInputElement>('input[name="role"]');
-
-    const applyRole = () => {
-      const maker = form.querySelector<HTMLInputElement>('input[name="role"]:checked')?.value.startsWith('Manufacturer');
-      needLabel.textContent = maker ? 'Which capability do you offer?' : 'What do you need sourced?';
-      qtyField.style.display = maker ? 'none' : '';
-    };
-    roles.forEach((r) => r.addEventListener('change', applyRole));
-
-    // Deep links such as /contact/?role=manufacturer preselect the manufacturer option.
-    if (new URLSearchParams(location.search).get('role') === 'manufacturer') {
-      const m = form.querySelector<HTMLInputElement>('input[value^="Manufacturer"]');
-      if (m) m.checked = true;
-    }
-    applyRole();
 
     form.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -87,10 +64,6 @@ const ENDPOINT = 'https://script.google.com/macros/s/AKfycby3wzfaHqeoDjP79bOWZkI
       status.className = 'form-status';
 
       const data = new FormData(form);
-      const role = String(data.get('role') || '');
-      data.delete('role');
-      // The notification script has no role field, so the inquiry type leads the message body.
-      data.set('message', '[' + role + ']\n' + String(data.get('message') || ''));
       const params = new URLSearchParams();
       data.forEach((v, k) => params.append(k, String(v)));
 
@@ -99,8 +72,7 @@ const ENDPOINT = 'https://script.google.com/macros/s/AKfycby3wzfaHqeoDjP79bOWZkI
       fetch(endpoint, { method: 'POST', mode: 'no-cors', body: params })
         .then(() => {
           form.reset();
-          applyRole();
-          status.textContent = 'Thank you. Your submission was received and we will respond within one business day.';
+          status.textContent = 'Thank you. Your submission was received and we will confirm your request within one business day.';
           status.className = 'form-status show';
         })
         .catch(() => {
