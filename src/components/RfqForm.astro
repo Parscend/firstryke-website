@@ -1,0 +1,116 @@
+---
+const needs = ['Tool & Die', 'Metal Fabrication', 'Metal Stampings', 'CNC Machining', 'Castings', 'Plastic Components', 'Tubing', 'Cold Forming / Powdered Metal', 'Other'];
+const ENDPOINT = 'https://script.google.com/macros/s/AKfycby3wzfaHqeoDjP79bOWZkIknqVYHaSmg1OA-qeIKgYfufwHdSjpAevrafO9s92G9IYv/exec';
+---
+<form id="rfq-form" class="rfq-form" action={ENDPOINT} method="POST" data-endpoint={ENDPOINT}>
+  <div class="hp-field" aria-hidden="true"><input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" /></div>
+
+  <fieldset class="role-pick">
+    <legend>I am a</legend>
+    <label class="role-opt"><input type="radio" name="role" value="Buyer RFQ" checked /><span>Buyer with an RFQ</span></label>
+    <label class="role-opt"><input type="radio" name="role" value="Manufacturer inquiry (representation)" /><span>Manufacturer seeking representation</span></label>
+  </fieldset>
+
+  <div class="field">
+    <label for="company">Company name</label>
+    <input type="text" id="company" name="company" autocomplete="organization" />
+  </div>
+
+  <div class="field">
+    <label for="need" id="need-label">What do you need sourced?</label>
+    <select id="need" name="need">
+      {needs.map((n) => <option value={n}>{n}</option>)}
+    </select>
+  </div>
+
+  <div class="field" id="qty-field">
+    <label for="qty">Estimated annual quantity</label>
+    <input type="text" id="qty" name="annual_quantity" inputmode="text" />
+  </div>
+
+  <div class="field-row">
+    <div class="field">
+      <label for="first_name">First name <span aria-hidden="true">*</span></label>
+      <input type="text" id="first_name" name="first_name" required autocomplete="given-name" />
+    </div>
+    <div class="field">
+      <label for="last_name">Last name <span aria-hidden="true">*</span></label>
+      <input type="text" id="last_name" name="last_name" required autocomplete="family-name" />
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="email">Email <span aria-hidden="true">*</span></label>
+    <input type="email" id="email" name="email" required spellcheck="false" autocomplete="email" />
+  </div>
+
+  <div class="field">
+    <label for="message">Project details</label>
+    <textarea id="message" name="message" rows="4"></textarea>
+    <p class="hint">Drawings, 3D models and CAD files (STEP, IGES, PDF) may be sent to sourcing@firstryke.com after you submit. Please reference your company name.</p>
+  </div>
+
+  <button type="submit" class="btn btn-gold" id="rfq-submit">Submit</button>
+  <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+</form>
+
+<script>
+  const form = document.getElementById('rfq-form') as HTMLFormElement | null;
+  if (form) {
+    const endpoint = form.dataset.endpoint as string;
+    const status = document.getElementById('form-status') as HTMLElement;
+    const submit = document.getElementById('rfq-submit') as HTMLButtonElement;
+    const needLabel = document.getElementById('need-label') as HTMLElement;
+    const qtyField = document.getElementById('qty-field') as HTMLElement;
+    const roles = form.querySelectorAll<HTMLInputElement>('input[name="role"]');
+
+    const applyRole = () => {
+      const maker = form.querySelector<HTMLInputElement>('input[name="role"]:checked')?.value.startsWith('Manufacturer');
+      needLabel.textContent = maker ? 'Which capability do you offer?' : 'What do you need sourced?';
+      qtyField.style.display = maker ? 'none' : '';
+    };
+    roles.forEach((r) => r.addEventListener('change', applyRole));
+
+    // Deep links such as /contact/?role=manufacturer preselect the manufacturer option.
+    if (new URLSearchParams(location.search).get('role') === 'manufacturer') {
+      const m = form.querySelector<HTMLInputElement>('input[value^="Manufacturer"]');
+      if (m) m.checked = true;
+    }
+    applyRole();
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if ((form.querySelector('[name="botcheck"]') as HTMLInputElement).checked) return;
+
+      submit.disabled = true;
+      submit.textContent = 'Sending...';
+      status.className = 'form-status';
+
+      const data = new FormData(form);
+      const role = String(data.get('role') || '');
+      data.delete('role');
+      // The notification script has no role field, so the inquiry type leads the message body.
+      data.set('message', '[' + role + ']\n' + String(data.get('message') || ''));
+      const params = new URLSearchParams();
+      data.forEach((v, k) => params.append(k, String(v)));
+
+      // Apps Script web apps send no CORS headers, so the reply is opaque (no-cors).
+      // A resolved fetch means the request reached Google; a network failure rejects.
+      fetch(endpoint, { method: 'POST', mode: 'no-cors', body: params })
+        .then(() => {
+          form.reset();
+          applyRole();
+          status.textContent = 'Thank you. Your submission was received and we will respond within one business day.';
+          status.className = 'form-status show';
+        })
+        .catch(() => {
+          status.textContent = 'We were unable to send your submission. Please email sourcing@firstryke.com directly.';
+          status.className = 'form-status show error';
+        })
+        .then(() => {
+          submit.disabled = false;
+          submit.textContent = 'Submit';
+        });
+    });
+  }
+</script>

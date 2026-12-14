@@ -1,0 +1,127 @@
+---
+import '@fontsource/barlow/400.css';
+import '@fontsource/barlow/500.css';
+import '@fontsource/barlow/600.css';
+import '@fontsource/barlow-condensed/600.css';
+import '@fontsource/barlow-condensed/700.css';
+import '@fontsource/barlow-condensed/800.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const {
+  title = 'Firstryke | Manufacturing Sourcing & Program Management',
+  description = 'Firstryke reviews your drawings and CAD, sources quotes from vetted manufacturers and manages your program from drawing to dock.',
+  path = '/',
+  noindex = false,
+} = Astro.props;
+
+const site = 'https://firstryke.com';
+const url = new URL(path, site).href;
+const ogImage = `${site}/assets/og-image.png`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${site}/#organization`,
+      name: 'Firstryke',
+      url: `${site}/`,
+      logo: `${site}/assets/firstryke-logo.webp`,
+      email: 'sourcing@firstryke.com',
+    },
+    {
+      '@type': 'ProfessionalService',
+      '@id': `${site}/#service`,
+      name: 'Firstryke',
+      url: `${site}/`,
+      image: ogImage,
+      description,
+      email: 'sourcing@firstryke.com',
+      parentOrganization: { '@id': `${site}/#organization` },
+      areaServed: { '@type': 'Country', name: 'United States' },
+      serviceType: [
+        'Manufacturing sourcing',
+        'Manufacturing program management',
+        'Request for quotation management',
+      ],
+      knowsAbout: [
+        'Tool and die',
+        'Metal stampings',
+        'CNC machining',
+        'Castings',
+        'Metal fabrication',
+        'Plastic components',
+        'Tubing',
+        'Powdered metal and cold forming',
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${site}/#website`,
+      url: `${site}/`,
+      name: 'Firstryke',
+      publisher: { '@id': `${site}/#organization` },
+    },
+  ],
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta name="theme-color" content="#0b0e12" />
+
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Firstryke" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Firstryke: From Drawing to Dock. Manufacturing sourcing and program management." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      // Mobile menu
+      const btn = document.getElementById('menu-btn');
+      const nav = document.getElementById('site-nav');
+      if (btn && nav) {
+        btn.addEventListener('click', () => {
+          const open = nav.classList.toggle('open');
+          btn.setAttribute('aria-expanded', String(open));
+        });
+        nav.querySelectorAll('a').forEach((a) =>
+          a.addEventListener('click', () => {
+            nav.classList.remove('open');
+            btn.setAttribute('aria-expanded', 'false');
+          })
+        );
+      }
+    </script>
+  </body>
+</html>

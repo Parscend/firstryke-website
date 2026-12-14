@@ -1,0 +1,132 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import FlowCard from '../components/FlowCard.astro';
+import RfqForm from '../components/RfqForm.astro';
+
+const steps = [
+  { n: '01', t: 'Submit Your Requirements', d: 'Send prints, 3D models or CAD files (STEP, IGES, PDF) with quantities, materials, finishes and timing.' },
+  { n: '02', t: 'We Review and Quote', d: 'We review the technical package and request quotations from manufacturers we have vetted for capability, capacity and quality.' },
+  { n: '03', t: 'We Recommend the Best Fit', d: 'You receive the strongest offer, selected for pricing and for fit with your project, with the reasoning set out plainly.' },
+  { n: '04', t: 'We Manage the Program', d: 'We provide follow-up and program management through delivery. You may also work directly with the shop throughout.' },
+];
+
+const caps = [
+  { i: 'tool-die', t: 'Tool & Die', d: 'Progressive dies, transfer tooling, stamping dies and precision fixtures, from prototype to production-ready tooling.' },
+  { i: 'stampings', t: 'Metal Stampings', d: 'High-speed progressive stampings, deep draws and short-run parts in ferrous and non-ferrous materials.' },
+  { i: 'cnc', t: 'CNC Machining', d: 'Precision turned and milled components, with multi-axis capability for complex geometries and tight tolerances.' },
+  { i: 'castings', t: 'Castings', d: 'Die, sand and investment casting in aluminum, zinc, iron and steel, finished to print including secondary operations.' },
+  { i: 'fabrication', t: 'Metal Fabrication', d: 'Weldments, enclosures, formed brackets and structural assemblies with laser and turret cutting and certified welding.' },
+  { i: 'plastics', t: 'Plastic Components', d: 'Injection molded, thermoformed and extruded parts in engineering-grade resins, with secondary operation support.' },
+  { i: 'tubing', t: 'Tubing', d: 'Round, square and rectangular tubing in steel, stainless and aluminum, with CNC bending, cutting and end forming.' },
+  { i: 'powder', t: 'Powdered Metal & Cold Forming', d: 'Net-shape powdered metal and cold formed parts for high-volume, tight-tolerance applications.' },
+];
+
+const pillars = [
+  { i: 'shops', t: 'A Vetted Network', d: 'Quotations come from shops we have worked with and evaluated over many years.' },
+  { i: 'scale', t: 'One Accountable Contact', d: 'A single point of contact for drawings, quotations, follow-up and program status.' },
+  { i: 'truck', t: 'Direct Shop Access', d: 'You work directly with the manufacturer while Firstryke supports the program.' },
+];
+
+const markets = ['Appliance', 'Automotive', 'Furniture', 'Technology & Data Center', 'Industrial Equipment'];
+---
+<Layout>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Manufacturing Sourcing &amp; Program Management</p>
+        <h1>Your First Strike<br />in Sourcing</h1>
+        <p class="hero-sub">From Drawing to Dock.</p>
+        <p class="lede">Firstryke reviews your prints and 3D or CAD data, obtains quotations from manufacturers we have vetted over many years, and recommends the shop best suited to your project. We then manage the program alongside you, from first quote to final delivery.</p>
+        <div class="actions">
+          <a class="btn btn-gold" href="/#rfq">Submit an RFQ</a>
+          <a class="btn btn-ghost" href="/contact/?role=manufacturer">Partner With Us</a>
+        </div>
+      </div>
+      <FlowCard />
+    </div>
+  </section>
+
+  <section class="strip" aria-label="Firstryke at a glance">
+    <div class="wrap strip-grid">
+      <div><strong>8</strong><span>Manufacturing disciplines</span></div>
+      <div><strong>1</strong><span>Accountable point of contact</span></div>
+      <div><strong>20+</strong><span>Years in manufacturing sales</span></div>
+      <div><strong>1 day</strong><span>Business-day response</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="how-it-works">
+    <div class="wrap">
+      <p class="label">How It Works</p>
+      <h2>A Disciplined Path from Drawing to Dock</h2>
+      <ol class="steps">
+        {steps.map((s) => (
+          <li class="step">
+            <span class="step-n">{s.n}</span>
+            <h3>{s.t}</h3>
+            <p>{s.d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section alt" id="capabilities">
+    <div class="wrap">
+      <p class="label">What We Source</p>
+      <h2>Manufacturing Disciplines</h2>
+      <p class="sub">Prototype through production volumes, sourced through one accountable contact.</p>
+      <ul class="cap-grid">
+        {caps.map((c) => (
+          <li class="cap">
+            <span class="cap-icon"><Icon name={c.i} /></span>
+            <h3>{c.t}</h3>
+            <p>{c.d}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="wrap about-grid">
+      <div>
+        <p class="label">Why Firstryke</p>
+        <h2>A Sourcing Partner, Not a Directory</h2>
+        <p class="sub left">Firstryke is more than an introduction service. We evaluate your requirements, obtain and compare the quotations, and remain involved until the parts arrive. You receive full support from one contact while keeping direct access to the manufacturer.</p>
+        <p class="markets-label">Markets we support</p>
+        <ul class="tags">
+          {markets.map((m) => <li>{m}</li>)}
+          <li>and more</li>
+        </ul>
+      </div>
+      <ul class="pillars">
+        {pillars.map((p) => (
+          <li>
+            <span class="cap-icon"><Icon name={p.i} /></span>
+            <div><h3>{p.t}</h3><p>{p.d}</p></div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section rfq" id="rfq">
+    <div class="wrap rfq-grid">
+      <div class="rfq-copy">
+        <p class="label light">Get Started</p>
+        <h2>Submit an RFQ or Partner With Us</h2>
+        <p class="lede">Buyers: send your requirements. Manufacturers: tell us about your capabilities. We respond to every submission within one business day.</p>
+        <dl class="facts">
+          <div><dt>Email</dt><dd><a href="mailto:sourcing@firstryke.com">sourcing@firstryke.com</a></dd></div>
+          <div><dt>Files</dt><dd>Prints, 3D models and CAD files (STEP, IGES, PDF) can be sent by email after you submit.</dd></div>
+          <div><dt>Service area</dt><dd>Nationwide, with a focus on the Midwest industrial corridor.</dd></div>
+        </dl>
+      </div>
+      <div class="rfq-card">
+        <RfqForm />
+      </div>
+    </div>
+  </section>
+</Layout>

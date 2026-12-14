@@ -1,0 +1,16 @@
+# Firstryke
+
+> Firstryke provides manufacturing sourcing and program management. We review customers' drawings and 3D or CAD data, obtain quotations from manufacturers we have vetted over many years, recommend the best-fit shop for each project, and provide follow-up and program management through delivery. Customers may also work directly with the shop.
+
+## Pages
+- [Home](https://firstryke.com/): Overview of the process (drawing to dock), manufacturing disciplines and how to submit an RFQ.
+- [Contact](https://firstryke.com/contact/): Submit an RFQ as a buyer, or inquire about representation as a manufacturer.
+
+## Manufacturing disciplines
+Tool and die; metal stampings; CNC machining; castings (die, sand, investment); metal fabrication; plastic components (injection molded, thermoformed, extruded); tubing; powdered metal and cold forming.
+
+## Markets supported
+Appliance, automotive, furniture, technology and data center, industrial equipment, and others.
+
+## Contact
+sourcing@firstryke.com. We respond to every submission within one business day. Prints, 3D models and CAD files (STEP, IGES, PDF) can be sent by email after submitting a request.

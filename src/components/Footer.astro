@@ -1,0 +1,36 @@
+---
+const caps = ['Tool & Die', 'Metal Stampings', 'CNC Machining', 'Castings', 'Metal Fabrication', 'Plastic Components', 'Tubing', 'Powdered Metal & Cold Forming'];
+---
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="/assets/firstryke-logo-sm.webp" width="106" height="48" alt="Firstryke" loading="lazy" />
+      <p>Manufacturing sourcing and program management, from drawing to dock.</p>
+    </div>
+    <div>
+      <h2 class="footer-h">Capabilities</h2>
+      <ul>
+        {caps.map((c) => <li><a href="/#capabilities">{c}</a></li>)}
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer-h">Company</h2>
+      <ul>
+        <li><a href="/#how-it-works">How It Works</a></li>
+        <li><a href="/#about">Why Firstryke</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer-h">Contact</h2>
+      <ul>
+        <li><a href="mailto:sourcing@firstryke.com">sourcing@firstryke.com</a></li>
+        <li><a href="/#rfq">Submit an RFQ</a></li>
+        <li><a href="/#rfq">Manufacturer Inquiries</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Firstryke. All rights reserved.</p>
+  </div>
+</footer>
