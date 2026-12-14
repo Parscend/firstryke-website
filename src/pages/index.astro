@@ -22,6 +22,13 @@ const caps = [
   { i: 'powder', t: 'Powdered Metal & Cold Forming', d: 'Net-shape powdered metal and cold formed parts for high-volume, tight-tolerance applications.' },
 ];
 
+const photos = [
+  { src: '/assets/photos/castings.webp', t: 'Castings', alt: 'Finished cast aluminum parts tumbling out of a finishing drum' },
+  { src: '/assets/photos/stampings.webp', t: 'Stampings', alt: 'Pile of formed and stamped steel rings' },
+  { src: '/assets/photos/machining.webp', t: 'CNC Machining', alt: 'Precision machined brass components with drilled and milled features' },
+  { src: '/assets/photos/tubing.webp', t: 'Tubing', alt: 'Stacked bent steel tubes on a shop table' },
+];
+
 const pillars = [
   { i: 'shops', t: 'A Vetted Network', d: 'Quotations come from shops we have worked with and evaluated over many years.' },
   { i: 'scale', t: 'One Accountable Contact', d: 'A single point of contact for drawings, quotations, follow-up and program status.' },
@@ -83,6 +90,14 @@ const markets = ['Appliance', 'Automotive', 'Furniture', 'Technology & Data Cent
             <span class="cap-icon"><Icon name={c.i} /></span>
             <h3>{c.t}</h3>
             <p>{c.d}</p>
+          </li>
+        ))}
+      </ul>
+      <ul class="photo-band" aria-label="Examples of sourced parts">
+        {photos.map((ph) => (
+          <li>
+            <img src={ph.src} alt={ph.alt} width="960" height="720" loading="lazy" decoding="async" />
+            <span>{ph.t}</span>
           </li>
         ))}
       </ul>
