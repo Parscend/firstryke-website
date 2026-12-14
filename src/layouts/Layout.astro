@@ -106,7 +106,18 @@ const jsonLd = {
       <slot />
     </main>
     <Footer />
+    {path !== '/contact/' && !noindex && (
+      <a class="sticky-rfq" id="sticky-rfq" href="/#rfq">Submit an RFQ</a>
+    )}
     <script>
+      // Sticky RFQ bar (phones): hide it while the RFQ form is on screen
+      const sticky = document.getElementById('sticky-rfq');
+      const rfq = document.getElementById('rfq');
+      if (sticky && rfq && 'IntersectionObserver' in window) {
+        new IntersectionObserver((entries) => {
+          entries.forEach((e) => sticky.classList.toggle('hide', e.isIntersecting));
+        }, { rootMargin: '0px 0px -25% 0px', threshold: 0 }).observe(rfq);
+      }
       // Mobile menu
       const btn = document.getElementById('menu-btn');
       const nav = document.getElementById('site-nav');

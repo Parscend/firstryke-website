@@ -180,6 +180,15 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .site-footer a:hover { color: var(--gold-2); }
 .footer-bottom { border-top: 1px solid rgba(255, 255, 255, .12); padding: 22px 24px; text-align: center; font-size: .9rem; }
 
+/* Quote banner */
+.quote-banner { display: flex; align-items: center; justify-content: space-between; gap: 32px; margin-top: 56px; padding: 34px 40px; border-radius: 26px; color: #fff; background: radial-gradient(420px 220px at 100% 0%, rgba(245, 168, 0, .28), transparent 70%), linear-gradient(135deg, var(--navy), var(--navy-2)); box-shadow: 0 14px 36px rgba(15, 39, 66, .22); }
+.quote-banner h3 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; text-transform: uppercase; color: #fff; margin: 0 0 6px; }
+.quote-banner p { margin: 0; color: rgba(255, 255, 255, .85); font-size: 1.05rem; }
+.quote-banner .btn { flex: none; }
+
+/* Sticky RFQ bar (phones only) */
+.sticky-rfq { display: none; }
+
 /* Photo band */
 .photo-band { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin: 64px 0 0; padding: 0; }
 .photo-band li { position: relative; border-radius: 22px; overflow: hidden; aspect-ratio: 4 / 5; box-shadow: 0 10px 30px rgba(15, 39, 66, .16); }
@@ -221,3 +230,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .has-wave > .wrap { color: var(--text); }
 .section.navy .label { color: var(--gold-2); }
 .section.rfq .label.light { color: var(--blue); }
+@media (max-width: 760px) {
+  .quote-banner { flex-direction: column; align-items: flex-start; padding: 28px 24px; gap: 20px; }
+  .quote-banner .btn { width: 100%; text-align: center; }
+  .sticky-rfq { display: block; position: fixed; left: 16px; right: 16px; bottom: 14px; z-index: 45; text-align: center; font-family: var(--head); font-weight: 800; font-size: 1.15rem; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; color: var(--navy); background: var(--gold); padding: 16px 20px; border-radius: 999px; box-shadow: 0 10px 28px rgba(15, 39, 66, .35); transition: transform .3s ease, opacity .3s ease; }
+  .sticky-rfq.hide { transform: translateY(150%); opacity: 0; pointer-events: none; }
+  body { padding-bottom: 84px; }
+}
